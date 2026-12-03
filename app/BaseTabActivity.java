@@ -59,7 +59,7 @@ public abstract class BaseTabActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         // v0.5: plain adjustResize, the standard browser behaviour. The
-        // hand-rolled pans of v0.3/v0.4 hid the input entirely on MIWA's
+        // hand-rolled pans of v0.3/v0.4 hid the input entirely on a foldable phone
         // Fold, so all manual shifting is gone.
         getWindow().setSoftInputMode(
                 android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
@@ -133,7 +133,7 @@ public abstract class BaseTabActivity extends Activity {
         // buttons stealing focus on relayout; the buttons have been
         // non-focusable since v0.2, which also cured the loop under
         // adjustPan. The hand-rolled pans in v0.3/v0.4 mis-measured on
-        // MIWA's Fold and hid the input entirely, so they are removed.
+        // a foldable phone and hid the input entirely, so they are removed.
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -431,7 +431,7 @@ public abstract class BaseTabActivity extends Activity {
         if (webView != null) {
             webView.onResume();
             webView.resumeTimers();
-            // v1.0 (audit + MIWA's tab-switch lag report): the forced
+            // v1.0 (audit + a user-reported tab-switch lag): the forced
             // detach/re-attach now runs ONLY when returning from an
             // external app, not on every resume — plain tab switches no
             // longer pay the repaint cost.
@@ -448,7 +448,7 @@ public abstract class BaseTabActivity extends Activity {
         }
         // Repair after returning from Chrome (v0.9): if the page the
         // muse.ai app left behind renders as empty, step back once —
-        // exactly what MIWA did by hand with the Back button. Runs only
+        // exactly what the user did by hand with the Back button. Runs only
         // when the handoff really took us to background (audit v1.0).
         if (pendingExternalReturn && handoffWentBackground && webView != null) {
             pendingExternalReturn = false;
