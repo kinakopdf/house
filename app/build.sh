@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the もちの巣 APK without Gradle.
+# Build the ハウス APK without Gradle.
 # Expects: JDK 17 (JAVA_HOME or ~/workspace/tools/jdk/*) and an Android SDK
 # with platform android-34 + build-tools 34.0.0 (ANDROID_SDK_ROOT or
 # ~/workspace/tools/android-sdk). See ../BUILD_WITH_MUSE.md for setup.
@@ -47,8 +47,8 @@ javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -cp "$AN
 (cd "$OUT/dex" && "$JDK/bin/jar" uf "$OUT/unsigned.apk" classes.dex)
 "$BT/zipalign" -p -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 "$BT/apksigner" sign --ks "$PROJ/personal.keystore" --ks-pass pass:android \
-  --key-pass pass:android --out "$OUT/mochinosu.apk" "$OUT/aligned.apk"
+  --key-pass pass:android --out "$OUT/house.apk" "$OUT/aligned.apk"
 
-"$BT/apksigner" verify --print-certs "$OUT/mochinosu.apk" | head -3
-"$BT/aapt2" dump badging "$OUT/mochinosu.apk" | head -6
-ls -la "$OUT/mochinosu.apk"
+"$BT/apksigner" verify --print-certs "$OUT/house.apk" | head -3
+"$BT/aapt2" dump badging "$OUT/house.apk" | head -6
+ls -la "$OUT/house.apk"

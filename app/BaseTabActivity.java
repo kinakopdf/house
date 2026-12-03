@@ -1,4 +1,4 @@
-package jp.kinako.mochinosu;
+package jp.kinako.house;
 
 import android.app.Activity;
 import android.app.AlertDialog;
