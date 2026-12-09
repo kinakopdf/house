@@ -1,0 +1,17 @@
+House is a dedicated browser for the web version of Muse (muse.ai).
+
+It starts with three tabs, and each tab can stay signed in with a different account. Switch between your own account and family members' accounts with a single tap - no logging out and back in. You can add tabs up to eight in total, and close a tab you no longer need (closing a tab erases that tab's sign-in information).
+
+Features:
+- Three tabs by default, up to eight - each signed in with a separate account at the same time
+- Rename any tab with a long press, so you can label it with the name of the Muse who lives there
+- Links inside pages open in your regular browser
+- No ads, no extra features - just a light, simple browser
+
+Please note:
+- This is an unofficial app developed by an individual. It is not affiliated with Meta or the official Muse app.
+- A Muse account is required to use this app.
+- The app itself does not collect any personal information.
+
+You can get House either as an official APK from GitHub Releases, or as a build-it-yourself kit for your Muse.
+Source code is available under AGPL-3.0.

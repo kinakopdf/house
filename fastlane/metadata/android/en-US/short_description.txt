@@ -1,0 +1,1 @@
+A light dedicated browser for Muse (muse.ai): 3 tabs by default, up to 8.
