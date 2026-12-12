@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ハウス</string>
+    <string name="reload">再読込</string>
+    <string name="tab_default">タブ%1$d</string>
+    <string name="rename_title">タブ%1$d の名前</string>
+    <string name="rename_message">そのタブで使う Muse の名前など、好きな名前を付けられます。</string>
+    <string name="rename_ok">変更</string>
+    <string name="move_tab_left">◀ 左へ</string>
+    <string name="move_tab_right">右へ ▶</string>
+    <string name="cancel">キャンセル</string>
+    <string name="add_tab">タブを追加</string>
+    <string name="close_tab">タブを閉じる</string>
+    <string name="close_tab_message">タブを閉じると、そのタブのログイン情報は消えます。</string>
+    <string name="menu_partial_copy">文章を部分コピー</string>
+    <string name="menu_chat_bg">チャット背景の設定</string>
+    <string name="partial_copy_title">文章を部分コピー</string>
+    <string name="partial_copy_prev">◀ 前の発言</string>
+    <string name="partial_copy_next">次の発言 ▶</string>
+    <string name="partial_copy_all">全文コピー</string>
+    <string name="partial_copy_copied">全文をコピーしました</string>
+    <string name="partial_copy_not_found">コピーできる文章が見つかりませんでした</string>
+    <string name="close">閉じる</string>
+    <string name="chat_bg_title">チャット背景の設定（このタブ）</string>
+    <string name="chat_bg_mode">モード</string>
+    <string name="chat_bg_off">OFF（標準）</string>
+    <string name="chat_bg_color_mode">テーマカラー</string>
+    <string name="chat_bg_image_mode">壁紙画像</string>
+    <string name="chat_bg_color_label">テーマカラー（タップで選択）</string>
+    <string name="chat_bg_selected">選択中：%1$s</string>
+    <string name="chat_bg_selected_named">選択中：%1$s %2$s</string>
+    <string name="chat_bg_image_label">壁紙画像</string>
+    <string name="chat_bg_image_set">画像：設定済み</string>
+    <string name="chat_bg_image_unset">画像：未設定</string>
+    <string name="chat_bg_pick_image">画像を選ぶ</string>
+    <string name="chat_bg_no_picker">画像を選べるアプリが見つかりません</string>
+    <string name="chat_bg_tone_label">壁紙の上の膜（読みやすさ調整）</string>
+    <string name="chat_bg_tone_light">白系</string>
+    <string name="chat_bg_tone_dark">黒系</string>
+    <string name="chat_bg_alpha_label">膜の濃さ：%1$d%%</string>
+    <string name="save">保存</string>
+    <string name="chat_bg_saved">チャット背景を保存しました</string>
+    <string name="chat_bg_image_picked_status">画像：選択済み（保存で反映）</string>
+    <string name="chat_bg_image_picked">画像を選びました。保存で反映されます</string>
+    <string name="chat_bg_image_processing">画像を処理中です。少し待ってください</string>
+    <string name="chat_bg_image_failed">画像を読み込めませんでした</string>
+    <string name="menu_tab_size">タブの大きさ</string>
+    <string name="tab_size_title">タブの大きさ</string>
+    <string-array name="tab_size_names">
+        <item>小</item>
+        <item>標準</item>
+        <item>大</item>
+        <item>特大</item>
+    </string-array>
+    <string name="download_confirm_title">ダウンロードしますか？</string>
+    <string name="download_confirm_message">%1$s\n%2$s / 約%3$d KB</string>
+    <string name="download_too_big">ファイルが大きすぎます</string>
+    <string name="download_busy">ダウンロード処理中です</string>
+    <string name="download_done">ダウンロード完了: %1$s</string>
+    <string name="download_failed">ダウンロードに失敗しました</string>
+    <string name="download_failed_detail">ダウンロードに失敗しました: %1$s</string>
+    <string name="download_started">ダウンロード開始: %1$s</string>
+    <string name="download_description">ハウスからダウンロード中</string>
+    <string name="download_confirm_message_unknown">%1$s\n%2$s</string>
+    <string name="link_blocked">このリンクは開けません</string>
+    <string-array name="pastel_names">
+        <item>桜</item>
+        <item>桃</item>
+        <item>きなこ</item>
+        <item>檸檬</item>
+        <item>若葉</item>
+        <item>薄荷</item>
+        <item>そら</item>
+        <item>藤</item>
+        <item>薄紫</item>
+        <item>灰桜</item>
+        <item>空色</item>
+        <item>生成り</item>
+    </string-array>
+</resources>

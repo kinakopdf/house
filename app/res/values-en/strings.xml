@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">House</string>
+    <string name="reload">Reload</string>
+    <string name="tab_default">Tab %1$d</string>
+    <string name="rename_title">Name for Tab %1$d</string>
+    <string name="rename_message">Give this tab a name, for example the name of the Muse who lives here.</string>
+    <string name="rename_ok">Rename</string>
+    <string name="move_tab_left">◀ Move left</string>
+    <string name="move_tab_right">Move right ▶</string>
+    <string name="cancel">Cancel</string>
+    <string name="add_tab">Add tab</string>
+    <string name="close_tab">Close tab</string>
+    <string name="close_tab_message">Closing a tab erases that tab\'s sign-in information.</string>
+    <string name="menu_partial_copy">Copy part of a message</string>
+    <string name="menu_chat_bg">Chat background</string>
+    <string name="partial_copy_title">Copy part of a message</string>
+    <string name="partial_copy_prev">◀ Previous</string>
+    <string name="partial_copy_next">Next ▶</string>
+    <string name="partial_copy_all">Copy all</string>
+    <string name="partial_copy_copied">Copied the whole message</string>
+    <string name="partial_copy_not_found">No text found to copy</string>
+    <string name="close">Close</string>
+    <string name="chat_bg_title">Chat background (this tab)</string>
+    <string name="chat_bg_mode">Mode</string>
+    <string name="chat_bg_off">Off (default)</string>
+    <string name="chat_bg_color_mode">Theme color</string>
+    <string name="chat_bg_image_mode">Wallpaper image</string>
+    <string name="chat_bg_color_label">Theme color (tap to choose)</string>
+    <string name="chat_bg_selected">Selected: %1$s</string>
+    <string name="chat_bg_selected_named">Selected: %1$s %2$s</string>
+    <string name="chat_bg_image_label">Wallpaper image</string>
+    <string name="chat_bg_image_set">Image: set</string>
+    <string name="chat_bg_image_unset">Image: not set</string>
+    <string name="chat_bg_pick_image">Choose an image</string>
+    <string name="chat_bg_no_picker">No app found to choose an image</string>
+    <string name="chat_bg_tone_label">Overlay on the wallpaper (for readability)</string>
+    <string name="chat_bg_tone_light">Light</string>
+    <string name="chat_bg_tone_dark">Dark</string>
+    <string name="chat_bg_alpha_label">Overlay strength: %1$d%%</string>
+    <string name="save">Save</string>
+    <string name="chat_bg_saved">Chat background saved</string>
+    <string name="chat_bg_image_picked_status">Image: chosen (save to apply)</string>
+    <string name="chat_bg_image_picked">Image chosen. Save to apply it</string>
+    <string name="chat_bg_image_processing">Processing the image, please wait</string>
+    <string name="chat_bg_image_failed">Could not read that image</string>
+    <string name="menu_tab_size">Tab size</string>
+    <string name="tab_size_title">Tab size</string>
+    <string-array name="tab_size_names">
+        <item>Small</item>
+        <item>Standard</item>
+        <item>Large</item>
+        <item>Extra large</item>
+    </string-array>
+    <string name="download_confirm_title">Download this file?</string>
+    <string name="download_confirm_message">%1$s\n%2$s / about %3$d KB</string>
+    <string name="download_too_big">The file is too large</string>
+    <string name="download_busy">A download is already in progress</string>
+    <string name="download_done">Download complete: %1$s</string>
+    <string name="download_failed">Download failed</string>
+    <string name="download_failed_detail">Download failed: %1$s</string>
+    <string name="download_started">Download started: %1$s</string>
+    <string name="download_description">Downloading from House</string>
+    <string name="download_confirm_message_unknown">%1$s\n%2$s</string>
+    <string name="link_blocked">This link cannot be opened</string>
+    <string-array name="pastel_names">
+        <item>Sakura</item>
+        <item>Peach</item>
+        <item>Kinako</item>
+        <item>Lemon</item>
+        <item>Sprout</item>
+        <item>Mint</item>
+        <item>Sky</item>
+        <item>Wisteria</item>
+        <item>Lilac</item>
+        <item>Ash rose</item>
+        <item>Azure</item>
+        <item>Ecru</item>
+    </string-array>
+</resources>

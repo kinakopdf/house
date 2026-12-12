@@ -1,0 +1,1 @@
+v1.6.1 - Enter inserts a newline (send by button only), chat background (theme colors / wallpaper), partial text copy, tab size setting, tab reordering, and downloads. Fixes from an external AI audit (no outside sites shown in-app, download confirmation, closed-tab sign-in cannot linger, and more).

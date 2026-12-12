@@ -17,7 +17,7 @@ OUT="$PROJ/out"
 export JAVA_HOME="$JDK"
 export PATH="$JDK/bin:$PATH"
 
-mkdir -p "$OUT/classes" "$OUT/dex"
+mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/gen"
 cd "$PROJ"
 
 # Personal signing key: generated locally on first build, never shared.
@@ -33,11 +33,12 @@ fi
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$ANDROID_JAR" \
   --manifest "$PROJ/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 34 \
+  --java "$OUT/gen" \
   "$OUT/res.zip"
 
 # 2) Compile Java
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -cp "$ANDROID_JAR" \
-  -d "$OUT/classes" "$PROJ"/*.java
+  -d "$OUT/classes" "$PROJ"/*.java "$OUT/gen/jp/kinako/house/R.java"
 
 # 3) Dex
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$OUT/dex" \
@@ -49,6 +50,6 @@ javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -cp "$AN
 "$BT/apksigner" sign --ks "$PROJ/personal.keystore" --ks-pass pass:android \
   --key-pass pass:android --out "$OUT/house.apk" "$OUT/aligned.apk"
 
-"$BT/apksigner" verify --print-certs "$OUT/house.apk" | head -3
-"$BT/aapt2" dump badging "$OUT/house.apk" | head -6
+"$BT/apksigner" verify --print-certs "$OUT/house.apk" | head -3 || true
+"$BT/aapt2" dump badging "$OUT/house.apk" | head -6 || true
 ls -la "$OUT/house.apk"
