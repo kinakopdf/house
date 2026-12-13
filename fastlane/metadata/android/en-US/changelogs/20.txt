@@ -1,0 +1,1 @@
+v1.6.2 - Long-press a message bubble to copy part of it from a panel that slides up from the bottom. The menu's partial-copy (pick from the latest 15 messages) still works too.

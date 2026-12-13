@@ -317,6 +317,7 @@ public abstract class BaseTabActivity extends Activity {
                 applyChatBg(true);
                 injectKeyboardCloseHelper(view, url);
                 injectBlobDownloadHelper(view, url);
+                injectLongPressCopyHelper(view, url);
             }
 
             @Override
@@ -375,6 +376,8 @@ public abstract class BaseTabActivity extends Activity {
         // Without this, tapping a download link did nothing at all.
         webView.setDownloadListener(createDownloadListener());
         webView.addJavascriptInterface(new HouseDownloadBridge(), "HouseDownload");
+        webView.addJavascriptInterface(new HousePartialCopyBridge(),
+                "HousePartialCopy");
 
         // A "close tab" request for a slot whose process was not running
         // starts this activity only to wipe its session: do that and
@@ -1422,6 +1425,150 @@ public abstract class BaseTabActivity extends Activity {
         try {
             view.evaluateJavascript(js, null);
         } catch (Exception ignored) {
+        }
+    }
+
+    /** 長押し部分コピー（代替案1、v1.6.2で試作）:
+     *  吹き出しを約0.5秒長押しすると、その発言の本文を下から出る
+     *  パネル（選択可能なTextView）に表示する。WebView内の選択は
+     *  使わないので、サイトの描き直しやリアクションメニューとの
+     *  干渉を受けない。⋮のダイアログ方式はそのまま残す。 */
+    private void injectLongPressCopyHelper(WebView view, String url) {
+        if (view == null || url == null) return;
+        String host = Uri.parse(url).getHost();
+        if (host == null || !isMuseHost(host)) return;
+        String js = "(function(){"
+                + "if(window.__houseLp) return; window.__houseLp=true;"
+                + "var sx=0, sy=0, timer=null, fired=false;"
+                + "function bubbleAt(x,y){"
+                + "  var el=document.elementFromPoint(x,y);"
+                + "  while(el && !(el.className && String(el.className).indexOf('bubble')>=0)){"
+                + "    el=el.parentElement;}"
+                + "  return el;}"
+                + "function cancel(){ if(timer){clearTimeout(timer); timer=null;} }"
+                + "document.addEventListener('touchstart', function(e){"
+                + "  cancel(); fired=false;"
+                + "  if(!e.touches || !e.touches.length) return;"
+                + "  var t=e.touches[0];"
+                + "  if(t.target && t.target.closest && t.target.closest('input,textarea,a,button,[contenteditable=\"true\"]')) return;"
+                + "  sx=t.clientX; sy=t.clientY;"
+                + "  timer=setTimeout(function(){"
+                + "    var b=bubbleAt(sx,sy);"
+                + "    if(!b) return;"
+                + "    var txt=(b.innerText||'').trim();"
+                + "    if(!txt) return;"
+                + "    fired=true;"
+                + "    setTimeout(function(){fired=false;}, 1200);"
+                + "    if(window.HousePartialCopy) HousePartialCopy.show(txt.substring(0,30000));"
+                + "  }, 500);"
+                + "}, {passive:true});"
+                + "document.addEventListener('touchmove', function(e){"
+                + "  if(!timer || !e.touches || !e.touches.length) return;"
+                + "  var t=e.touches[0];"
+                + "  if(Math.abs(t.clientX-sx)>12 || Math.abs(t.clientY-sy)>12) cancel();"
+                + "}, {passive:true});"
+                + "document.addEventListener('touchend', cancel, {passive:true});"
+                + "document.addEventListener('touchcancel', cancel, {passive:true});"
+                + "document.addEventListener('contextmenu', function(e){"
+                + "  if(fired){ e.preventDefault(); e.stopImmediatePropagation(); }"
+                + "}, true);"
+                + "})()";
+        try {
+            view.evaluateJavascript(js, null);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** 長押しで選んだ1件の発言を、下から出るパネルで表示する。 */
+    private void showPartialCopySheet(final String text) {
+        if (isFinishing() || isDestroyed() || text == null
+                || text.trim().isEmpty()) {
+            return;
+        }
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (16 * density);
+
+        android.widget.TextView title =
+                new android.widget.TextView(this);
+        title.setText(R.string.partial_copy_title);
+        title.setTextSize(16f);
+        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        title.setPadding(pad, pad, pad, (int) (8 * density));
+
+        final android.widget.TextView body =
+                new android.widget.TextView(this);
+        body.setText(text);
+        body.setTextIsSelectable(true);
+        body.setTextSize(15f);
+        body.setLineSpacing(0f, 1.25f);
+        body.setPadding(pad, 0, pad, pad);
+
+        android.widget.ScrollView scroll =
+                new android.widget.ScrollView(this);
+        scroll.addView(body);
+
+        android.widget.Button copyAll = new android.widget.Button(this);
+        copyAll.setText(R.string.partial_copy_all);
+        android.widget.Button closeBtn = new android.widget.Button(this);
+        closeBtn.setText(R.string.close);
+        android.widget.LinearLayout bar = new android.widget.LinearLayout(this);
+        bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        bar.setGravity(android.view.Gravity.END);
+        bar.addView(copyAll);
+        bar.addView(closeBtn);
+
+        android.widget.LinearLayout root =
+                new android.widget.LinearLayout(this);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);
+        root.addView(title);
+        root.addView(scroll, new android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(bar);
+
+        final android.app.Dialog dialog = new android.app.Dialog(this);
+        dialog.setContentView(root);
+        android.view.Window w = dialog.getWindow();
+        if (w != null) {
+            w.setLayout(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setGravity(android.view.Gravity.BOTTOM);
+        }
+        copyAll.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                android.content.ClipboardManager cm =
+                        (android.content.ClipboardManager)
+                                getSystemService(CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(android.content.ClipData
+                            .newPlainText("house", text));
+                }
+                Toast.makeText(BaseTabActivity.this,
+                        R.string.partial_copy_copied,
+                        Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            }
+        });
+        closeBtn.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
+    }
+
+    /** 長押し部分コピー用の橋渡し。 */
+    private class HousePartialCopyBridge {
+        @android.webkit.JavascriptInterface
+        public void show(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    showPartialCopySheet(text);
+                }
+            });
         }
     }
 
